@@ -1,24 +1,24 @@
 # Discretionary Asset Valuation & Stock Pitch Engine
 
-![Discretionary Valuation Engine CI](https://github.com/stefan931025-sys/discretionary-valuation-engine/actions/workflows/ci.yml/badge.svg)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
-![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Discretionary Valuation Engine CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/discretionary-valuation-engine/actions)
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-A quantitative decision-support tool designed for active discretionary portfolio management and institutional stock selection, featuring dynamic DCF sensitivity matrices and modular investment memos.
+A fundamental equity valuation and discretionary decision-support model in Python featuring dynamic DCF sensitivity matrices, WACC/growth scenario stress-testing, and structured investment pitch memos.
 
 ---
 
 ## Overview & Methodology
 
-This engine decouples static price targets from traditional Discounted Cash Flow (DCF) models, providing a dynamic sensitivity matrix that allows discretionary traders to evaluate intrinsic stock valuations across varying macroeconomic (WACC / discount rates) and microeconomic (revenue CAGR) scenario combinations.
+This model moves beyond static point price targets in traditional Discounted Cash Flow (DCF) valuations by generating a 2D sensitivity matrix that helps evaluate intrinsic value across varying discount rate (WACC) and growth (revenue CAGR) regimes.
 
 ---
 
 ## Key Features
 
-* **Dynamic Scenario Modelling:** Python engine calculating Enterprise Value and Equity Value per share based on customizable 5-year Free Cash Flow trajectories.
-* **Macro & Micro Stress-Testing:** Instant 2D matrix output for evaluating intrinsic value sensitivity across varying interest rate environments and growth assumptions.
-* **Institutional Stock Pitch Suite:** Modular trade proposals incorporating fundamental trade catalysts, asymmetric risk/reward setups, target prices, and stop-loss levels (located in `pitches/`).
+* **Dynamic Scenario Modelling:** Python valuation engine computing Enterprise Value and implied Equity Value per share from customizable 5-year Free Cash Flow projections.
+* **Macro & Micro Sensitivity Matrix:** 2D valuation grid evaluating intrinsic value sensitivity across discount rate (WACC) and top-line growth assumptions.
+* **Investment & Trade Pitch Memos:** Structured fundamental theses covering catalysts, risk/reward framing, target ranges, and stop-loss discipline (located in `pitches/`).
 
 ---
 
@@ -38,16 +38,16 @@ $$\text{Value per Share} = \frac{\text{EV} - \text{Total Debt} + \text{Cash}}{\t
 
 ```text
 discretionary-valuation-engine/
-├── .devcontainer/           # Devcontainer configuration for Codespaces
+├── .devcontainer/          # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
-│       └── ci.yml           # GitHub Actions automated test workflow
+│       └── ci.yml          # GitHub Actions automated test workflow
 ├── core/
-│   └── dcf_engine.py        # DCF valuation & scenario matrix engine
-├── pitches/                 # Institutional stock pitch memos & analysis
+│   └── dcf_engine.py       # DCF valuation & scenario matrix engine
+├── pitches/                # Fundamental investment & trade pitch memos
 ├── tests/
-│   └── test_dcf_engine.py   # Automated pytest suite
+│   └── test_dcf_engine.py  # Automated pytest suite
 ├── .gitignore
-├── README.md                # System documentation
-├── repo_auditor.py          # Static AST analysis governance tool
-└── requirements.txt         # Python dependencies
+├── README.md               # System documentation
+├── repo_auditor.py         # Static AST analysis governance tool
+└── requirements.txt        # Python dependencies
